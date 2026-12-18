@@ -1,71 +1,133 @@
 # Waze User Churn Analysis
 
 ## Project Overview
+
 This project explores user churn and driving behavior using an educational Waze dataset from the Google Advanced Data Analytics Professional Certificate on Coursera.
 
-The objective is to inspect data quality, investigate missing values, compare churned and retained users, and identify patterns that can guide future exploratory analysis.
+The project covers exploratory data analysis, data cleaning assessment, statistical insights, feature selection, and logistic regression modeling to understand and predict user churn.
 
-## Tools and Skills
+## Business Problem
+
+Waze aims to improve user retention by identifying patterns associated with users who stop using the application. Understanding user behavior and predicting potential churn can help inform customer engagement and retention strategies.
+
+## Tools and Technologies
+
 - Python
 - Pandas and NumPy
+- Matplotlib and Seaborn
+- Scikit-learn
 - Jupyter Notebook
-- Data inspection and cleaning assessment
-- Descriptive statistics and grouped analysis
-- User churn analysis
+- Logistic Regression
+- Exploratory Data Analysis (EDA)
+- Data Visualization
+- Machine Learning
 
 ## Dataset Overview
+
 - 14,999 user records
 - 13 original columns
 - 14,299 records with known churn labels
-- 700 missing values in the `label` column (4.67%)
-- Two labeled groups: `retained` and `churned`
+- 700 missing values in the `label` column
+- Two user groups: retained and churned
 
-## Key Findings
+## Key Findings – Exploratory Data Analysis
 
 ### 1. Missing Data
-The `label` column contains 700 missing values. Device proportions among records with missing labels are similar to those in the full dataset, suggesting no obvious relationship between missing labels and device type. This does not establish that the data are missing completely at random.
+The `label` column contains 700 missing values (4.67%). Device proportions among records with missing labels are similar to those in the full dataset.
 
 ### 2. User Retention and Churn
+
 Among users with known labels:
 - Retained: 11,763 users
 - Churned: 2,536 users
-- Approximately 82% retained and 18% churned
+- Approximately 82% retained and 18% churned.
 
 ### 3. Driving Behavior
 
-| Metric (Median) | Churned | Retained |
-|---|---:|---:|
-| Drives per driving day | 10.00 | 4.06 |
-| Kilometers per driving day | 697.54 | 289.55 |
-| Kilometers per drive | 74.11 | 75.01 |
-
-Churned users made more trips and traveled farther on driving days, although the median distance per individual drive was slightly higher for retained users.
+Churned users generally made more trips and traveled farther on driving days than retained users.
 
 ### 4. Device Usage
-- Overall device distribution: 64.48% iPhone and 35.52% Android
-- Churn rate among labeled iPhone users: approximately 17.83%
-- Churn rate among labeled Android users: approximately 17.54%
 
-Churn rates were similar across device types, suggesting that device choice alone may not be a useful indicator of churn.
+- iPhone users: 64.48%
+- Android users: 35.52%
 
-## Business Insights
-- Investigate whether frequent drivers have different navigation needs or app experiences.
-- Explore feedback, satisfaction, and app performance data to understand potential drivers of churn.
-- Examine missing churn labels before building predictive models.
+Churn rates were similar across both device types.
 
-## Project Scope and Limitations
-This project focuses on preliminary data inspection and descriptive analysis. It does not build a churn prediction model or establish causal relationships. The dataset is provided for educational purposes and should not be interpreted as verified production Waze data.
+## Course 5 – Regression Modeling
 
-## Project Notebook
-[View the Jupyter Notebook](Activity_Course%202%20Waze%20project%20lab.ipynb)
+### Project Objective
 
-## Next Steps
-Further exploratory data analysis, data visualization, statistical testing, and predictive modeling could help evaluate the patterns identified in this notebook.
+Build and evaluate a binomial logistic regression model to predict user churn based on user engagement and driving behavior.
+
+### Methodology
+
+- Selected relevant predictor variables.
+- Investigated multicollinearity using a correlation heatmap.
+- Removed highly correlated variables.
+- Encoded categorical device information.
+- Split the dataset into training and testing sets using stratified sampling.
+- Built a logistic regression model using Scikit-learn.
+- Evaluated predictions using accuracy, precision, recall, F1-score, and a confusion matrix.
+
+### Model Evaluation Results
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 82.6% |
+| Precision (Churn) | 54.95% |
+| Recall (Churn) | 9.86% |
+| F1-score (Churn) | 17% |
+
+### Confusion Matrix
+
+| | Predicted Retained | Predicted Churn |
+|---|---:|---:|
+| Actual Retained | 2,312 | 41 |
+| Actual Churn | 457 | 50 |
+
+### Key Model Insights
+
+- The model achieved approximately 83% accuracy.
+- Churn recall was only 9.86%, indicating that the model missed many users who actually churned.
+- `activity_days` had the largest absolute coefficient among the model predictors, with a negative coefficient.
+- Higher user activity was associated with lower predicted churn likelihood.
+- Accuracy alone was not sufficient to evaluate the model because of the imbalanced target classes.
+
+## Business Recommendations
+
+- Investigate user engagement patterns to understand churn behavior.
+- Develop strategies to encourage consistent app usage.
+- Address class imbalance to improve churn prediction.
+- Experiment with different classification thresholds.
+- Compare logistic regression with other classification algorithms.
+- Collect additional user feedback and behavioral data.
+
+## Project Limitations
+
+The logistic regression model has low recall for the churn class and should not be deployed in its current form.
+
+Further model tuning, validation, and evaluation are necessary before using predictions for business decisions.
+
+The dataset is educational and should not be interpreted as verified production Waze data.
+
+## Project Files
+
+### Jupyter Notebooks
+
+- [Course 2 – Exploratory Data Analysis](Activity_Course%202%20Waze%20project%20lab.ipynb)
+- [Course 3 – Data Visualization](Activity_Course%203%20Waze%20project%20lab.ipynb)
+- [Course 4 – Statistical Analysis](Activity_Course%204%20Waze%20project%20lab.ipynb)
+- [Course 5 – Regression Modeling](Activity_Course%205%20Waze%20project%20lab.ipynb)
+
+### Executive Summaries
+
+- [Course 2 Executive Summary (PDF)](Activity%20Exemplar_%20Waze%20Course%202%20executive%20summary.pdf)
+- [Course 4 Executive Summary (PDF)](Activity%20Exemplar_%20Waze%20Course%204%20executive%20summary.pdf)
+- [Course 5 Executive Summary (PDF)](Activity%20Exemplar_%20Waze%20Course%205%20executive%20summary.pdf)
+- [Overall Waze User Churn Executive Summary (PDF)](Waze%20User%20Churn%20Analysis%20_%20Executive%20Summary.pdf)
 
 ## Acknowledgment
+
 Completed as part of the Google Advanced Data Analytics Professional Certificate on Coursera.
-## Executive Summary
 
-A one-page executive summary highlighting the project's key findings, user churn patterns, and recommended next steps.
-
-[View Executive Summary (PDF)](https://github.com/Priyanka2613/Waze-User-Churn-Analysis/blob/main/Waze%20User%20Churn%20Analysis%20_%20Executive%20Summary.pdf)
+This repository documents my learning journey in data analytics, statistical analysis, data visualization, and machine learning.
